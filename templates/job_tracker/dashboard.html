@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Jobs{% endblock %}
+
+{% block content %}
+
+<h2>My Jobs</h2>
+
+<a href="{% url 'job_create' %}" class="btn btn-success mb-3">
+    + Add Job
+</a>
+
+<div class="row">
+
+    {% for job in jobs %}
+        <div class="col-md-4">
+
+            <div class="card mb-3">
+                <div class="card-body">
+
+                    <h5>{{ job.title }}</h5>
+                    <p>{{ job.company }}</p>
+                    <p>Status: {{ job.get_status_display }}</p>
+
+                    <a href="{% url 'job_detail' job.pk %}" class="btn btn-primary btn-sm">
+                        Open
+                    </a>
+
+                    <a href="{% url 'job_edit' job.pk %}" class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    {% empty %}
+        <p>Немає вакансій.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

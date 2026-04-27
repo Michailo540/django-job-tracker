@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Job Detail{% endblock %}
+
+{% block content %}
+
+<h2>{{ job.title }}</h2>
+
+<p><b>Company:</b> {{ job.company }}</p>
+<p><b>Description:</b> {{ job.description }}</p>
+<p><b>Status:</b> {{ job.get_status_display }}</p>
+
+<a href="{% url 'dashboard' %}" class="btn btn-secondary">
+    Back
+</a>
+
+{% endblock %}
